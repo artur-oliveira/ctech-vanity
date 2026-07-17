@@ -12,8 +12,8 @@
     "deploy": "wrangler deploy"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Artur Oliveira Carvalho",
+  "license": "SEE LICENSE IN LICENSE.md",
   "type": "commonjs",
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260717.1",
