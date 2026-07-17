@@ -3,5 +3,8 @@ main = "src/index.ts"
 compatibility_date = "2026-07-17"
 
 routes = [
-  { pattern = "aoctech.app/*", zone_name = "aoctech.app" }
+  { pattern = "aoctech.app/api-commons*", zone_name = "aoctech.app" },
+  { pattern = "aoctech.app/dfe*", zone_name = "aoctech.app" },
+  { pattern = "aoctech.app/account*", zone_name = "aoctech.app" },
+  { pattern = "aoctech.app/wallet*", zone_name = "aoctech.app" }
 ]
