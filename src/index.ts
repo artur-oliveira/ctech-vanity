@@ -1,12 +1,14 @@
 import { resolveModule } from './modules';
 
+const HOST = 'gopkg.aoctech.app';
+
 function goImportPage(module: string, repo: string): string {
   return `<!DOCTYPE html>
 <html>
 <head>
-<meta name="go-import" content="aoctech.app/${module} git https://${repo}">
+<meta name="go-import" content="${HOST}/${module} git https://${repo}">
 </head>
-<body>go get aoctech.app/${module}</body>
+<body>go get ${HOST}/${module}</body>
 </html>`;
 }
 
