@@ -60,3 +60,18 @@ Parte do esforço de redução de duplicação de código entre stacks do CTech 
 ## Licença
 
 [Elastic License 2.0 (ELv2)](LICENSE.md) — mesma licença dos demais repositórios CTech.
+
+## Implementation reference (file:line) — audited
+
+**Despite the repo name, this is NOT a URL shortener.** It is the `go-import` meta redirect worker that
+lets CTech Go modules be imported as `gopkg.aoctech.app/<module>` (the real code lives in GitHub repos).
+
+- Route bound: `wrangler.toml:5-7` (`gopkg.aoctech.app/*`, zone `aoctech.app`); `main = src/index.ts:2`.
+- `fetch` handler — `src/index.ts:15`. `?go-get=1` → HTML `go-import` meta (`goImportPage` `:5`);
+  otherwise `302` to the real GitHub repo `:30`; unknown first segment → `404` `:20`.
+- Module map — `src/modules.ts:1` (`MODULES`: `api-commons`, `dfe`, `account`, `wallet`);
+  `resolveModule` `:8` keys on the first path segment. Subpackages resolve to the parent automatically.
+- Served path → backing repo (verified by `curl` in "Verificação manual"):
+  `gopkg.aoctech.app/api-commons` → `github.com/artur-oliveira/ctech-go-common`
+  (this is the import path documented in `ctech-go-common`'s README).
+
