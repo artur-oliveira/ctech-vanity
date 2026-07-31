@@ -28,3 +28,11 @@ Cloudflare zone. `npx wrangler login && npm run deploy`. Zero AWS infra; free-ti
 ## License
 
 ELv2 (`LICENSE.md`) — same as the other CTech repos.
+
+## Mandatory Documentation Policy
+
+**Every code change MUST be documented.**
+
+There are NO exceptions.
+
+Any modification affecting behavior, architecture, APIs, integrations, configuration, deployment, security, business rules, or developer workflow MUST include the corresponding documentation update in the same change.
